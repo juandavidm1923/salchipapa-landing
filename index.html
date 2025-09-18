@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MP</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <!-- Montserrat Alternates Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+  <div class="spotlight"></div>
+  <header>
+    <div class="logo">LOGO</div>
+    <nav>
+      <ul>
+        <li><a href="#menu">Inicio</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#domicilios">Pedidos</a></li>
+        <li><a href="#comentarios">Comentarios</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()" aria-label="Ver carrito">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span id="cart-count">0</span>
+    </button>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-text">
+      <h1 class="banner-title">MOSQUEPapas
+        Más que papas</h1>
+      <p>Texto informativo.</p>
+      <button class="cta-button" onclick="window.location='#menu'">Pide Ahora</button>
+    </div>
+    <div class="hero-img-box">
+      <img src="images/salchipap-banner.png" alt="Salchipapa deliciosa">
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <h2>Nuestro Menú</h2>
+    <div class="menu-items">
+      <div class="card">
+        <img src="Foto4.jpg" alt="Salchipapa Clásica">
+        <h3>Salchipapa Clásica</h3>
+        <p>Papas crocantes con salchicha premium y salsas de la casa.</p>
+        <div class="price">$18.000</div>
+        <button class="add-cart-btn" aria-label="Quiero mi MosquePapa ya">¡Agregar al carrito!</button>
+      </div>
+      <div class="card">
+        <img src="Foto4.jpeg" alt="Salchipapa Mixta">
+        <h3>Salchipapa Mixta</h3>
+        <p>Pollo, carne, chorizo y queso derretido sobre papas doradas.</p>
+        <div class="price">$25.000</div>
+        <button class="add-cart-btn" aria-label="Quiero mi MosquePapa ya">¡Agregar al carrito!</button>
+      </div>
+      <div class="card">
+        <img src="Foto4.jpeg" alt="Salchipapa Especial">
+        <h3>Salchipapa Especial</h3>
+        <p>Una combinación explosiva con todo el sabor y extra salsa.</p>
+        <div class="price">$28.000</div>
+        <button class="add-cart-btn" aria-label="Quiero mi MosquePapa ya">¡Agregar al carrito!</button>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="comentarios" id="comentarios">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <div class="comentarios-grid">
+      <div class="comentario-card">
+        <img src="images/cliente1.png" alt="Dayner Ordoñez">
+        <p>¡Las MosquePapas son las mejores que he probado! El sabor y la atención son increíbles.</p>
+        <span>Dayner Ordoñez</span>
+      </div>
+      <div class="comentario-card">
+        <img src="images/cliente2.png" alt="Alberto Bucheli">
+        <p>Me encantó la variedad y la rapidez del domicilio. ¡Recomendado para todos los antojos!</p>
+        <span>Alberto Bucheli</span>
+      </div>
+      <div class="comentario-card">
+        <img src="images/cliente3.png" alt="Fredy Vidal">
+        <p>La salchipapa de pollo es mi favorita. ¡Siempre llegan calientes y con mucha salsa!</p>
+        <span>Fredy Vidal</span>
+      </div>
+    </div>
+    <h3 class="comentarios-subtitulo">Tu opinión nos importa</h3>
+    <form class="comentarios-form">
+      <input type="text" placeholder="Tu nombre" required>
+      <textarea placeholder="Escribe tu comentario" required></textarea>
+      <button type="submit">Enviar comentario</button>
+    </form>
+  </section>
+
+  <div id="cart-modal" class="cart-modal">
+    <div class="cart-modal-content">
+      <h2>Tu Carrito</h2>
+      <ul id="carrito-items"></ul>
+      <div class="carrito-total" id="carrito-total">Total: $0</div>
+      <button onclick="vaciarCarrito()">Vaciar Carrito</button>
+      <button onclick="toggleCart()">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="scripts/main.js"></script>
+</body>
+</html>
