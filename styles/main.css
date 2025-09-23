@@ -8,6 +8,16 @@ body {
   margin: 0;
   font-family: 'Montserrat Alternates', Arial, sans-serif;
 }
+.logo {
+  height: 140px;
+  width: auto;
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 0;
+}
+
 
 /* Spotlight efecto en el banner negro */
 .spotlight {
@@ -28,18 +38,27 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 64px;
-  padding: 48px 0;
+  /*gap: 64px;*/
+  padding: 0% ;
   background: none;
   border: none;
   box-shadow: none;
   border-radius: 0;
-  margin: 32px auto 24px auto;
-  max-width: 1200px;
-  width: 94vw;
-  min-height: 70vh;
+  /*margin: 32px auto 24px auto;*/
+  /*max-width: 1200px;*/
+  /*width: 94vw;*/
+  min-height: 90vh;
+  height: 90vh;
+  min-height: 87vh;
   position: relative;
   z-index: 1;
+  background: linear-gradient(
+    to left,
+    #8e8e8e 0%,
+    #3d3d3d 10%,
+    #3d3d3d 90%,
+    #373737 100%
+  );
 }
 
 .hero-bg {
@@ -59,6 +78,8 @@ body {
   flex: 1 1 0;
   max-width: 480px;
   text-align: left;
+  margin-left: auto;
+  padding-left: 40px;
 }
 
 .hero-text h1 {
@@ -94,6 +115,7 @@ body {
   box-shadow: none;
   display: inline-block;
   transition: color 0.2s;
+  color: #fff !important;
 }
 
 .cta-button::after {
@@ -128,11 +150,13 @@ body {
 
 .hero-img-box {
   flex: 1 1 0;
+  height: 100%;
   display: flex;
+  align-items: stretch;
   align-items: center;
   justify-content: center;
-  min-width: 340px;
-  max-width: 700px;
+  min-width: 0px;
+  max-width: 100%;
   background: none;
   border: none;
   box-shadow: none;
@@ -141,20 +165,22 @@ body {
 
 .hero-img-box img {
   width: 100%;
-  max-width: 600px;
-  height: auto;
+  max-width: 100%;
+  object-fit: cover;
+  height: 100%;
   display: block;
-  border-radius: 0;
+  border-radius: 0px;
   box-shadow: none;
   background: none;
   border: none;
   object-fit: contain;
+  object-fit: cover;
 }
 
 /* Banner text: no effects, just black */
 .hero-text h1,
 .hero-text p {
-  color: #222 !important;
+  color: #ffffff !important;
   font-family: 'Montserrat Alternates', Arial, sans-serif !important;
   text-shadow: none !important;
   letter-spacing: normal !important;
@@ -164,6 +190,8 @@ body {
 /* Opcional: ajusta el layout para que la imagen y el texto estén alineados */
 .hero {
   gap: 32px;
+  background: #000000;
+  color: #fff;
 }
 
 .banner-title {
@@ -232,12 +260,15 @@ header {
   padding: 18px 32px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  position: sticky;
+  justify-content: center;
+  position: fixed;      /* Fijo en la parte superior */
+  left: -25px;
   top: 0;
-  z-index: 100;
+  width: 100vw;         /* Ocupa todo el ancho */
+  z-index: 1000;        /* Encima del resto del contenido */
   box-shadow: 0 4px 24px rgba(229, 255, 0, 0.25), 0 2px 12px rgba(0,0,0,0.10);
   transition: box-shadow 0.3s, background 0.3s;
+  min-height: 80px;
 }
 
 .logo {
@@ -246,6 +277,12 @@ header {
   letter-spacing: 2px;
   font-family: 'Pacifico', cursive;
   color: rgba(229, 255, 0, 1);
+}
+
+nav {
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
 }
 
 nav ul {
@@ -268,7 +305,6 @@ nav a {
 nav a:hover {
   color: #FFDAB9;
 }
-
 .cart-btn {
   background: none;
   color: #222;
@@ -278,7 +314,10 @@ nav a:hover {
   font-size: 2rem;
   cursor: pointer;
   box-shadow: none;
-  position: relative;
+  position: absolute;
+  right: 100px;         
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 101;
   display: flex;
   align-items: center;
@@ -401,6 +440,14 @@ nav a:hover {
 .add-cart-btn:focus::after {
   width: 100%;
 }
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px; /* Igual que el card */
+  display: block;
+} 
 
 /* Carrito Section */
 .carrito {
@@ -741,5 +788,59 @@ nav a:hover {
 .cart-modal-content button:hover {
   background: #ffe066;
   color: #222;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+  margin-right: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+.comentario-card,
+.comentario-card p,
+.comentario-card span {
+  font-style: normal;
+}
+
+.hero-slider {
+  position: relative;
+  width: 100vw;
+  min-height: 87vh;
+  overflow: hidden;
+  background: transparent;
+  display: block;
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.hero-slider,
+.hero-slide {
+  background: #000 !important;
 }
 
