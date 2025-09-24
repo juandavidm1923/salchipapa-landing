@@ -13,7 +13,7 @@
 <body>
   <div class="spotlight"></div>
   <header>
-      <img src="images/Mosquepapas.png" alt="Logo MosquePapas" class="logo">
+    <img src="images/Mosquepapas.png" alt="Logo MosquePapas" class="logo">
     <nav>
       <ul>
         <li><a href="#menu">Inicio</a></li>
@@ -22,10 +22,18 @@
         <li><a href="#comentarios">Comentarios</a></li>
       </ul>
     </nav>
-    <button class="cart-btn" onclick="toggleCart()" aria-label="Ver carrito">
-      <i class="fa-solid fa-cart-shopping"></i>
-      <span id="cart-count">0</span>
-    </button>
+    <div class="header-icons">
+      <button class="icon-btn" aria-label="Buscar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <button class="icon-btn" aria-label="Usuario">
+        <i class="fa-solid fa-user"></i>
+      </button>
+      <button class="cart-btn" onclick="toggleCart()" aria-label="Ver carrito">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cart-count">0</span>
+      </button>
+    </div>
   </header>
 
   <section class="hero-slider" id="hero">

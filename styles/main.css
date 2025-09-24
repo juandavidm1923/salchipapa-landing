@@ -31,22 +31,30 @@ body {
 
 /* Header */
 header {
-  flex-direction: column;
-  align-items: stretch;
-  padding: 10px 4vw;
-  min-height: 60px;
-  position: fixed;
-  left: 0;
-  top: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
   width: 100vw;
-  z-index: 1000;
-  box-shadow: 0 2px 12px rgba(229, 255, 0, 0.13), 0 1px 6px rgba(0,0,0,0.07);
+  min-height: 64px;
+  height: 64px;
   background: #FFD500;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 24px rgba(229, 255, 0, 0.25), 0 2px 12px rgba(0,0,0,0.10);
 }
 .logo {
-  width: 120px;
-  max-width: 60vw;
-  margin: 0 auto 8px auto;
+  width: 100px;
+  max-width: 30vw;
+  margin: 0;
+}
+nav {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
 }
 nav ul {
   flex-direction: column;
@@ -503,6 +511,49 @@ nav ul {
   }
 }
 
+/* HERO SLIDER: ocupa toda la pantalla */
+.hero-slider {
+  width: 100vw;
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+
+/* Ajusta el contenido interno para que no se vea tan grande */
+.hero-slide {
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 600px) {
+  .hero-slide {
+    flex-direction: row;
+    padding: 0 4vw;
+  }
+}
+
+/* Opcional: reduce el tamaño de la imagen y el texto en móviles */
+@media (max-width: 600px) {
+  .hero-img-box img {
+    max-width: 80vw;
+  }
+  .banner-title {
+    font-size: 1.5rem;
+  }
+}
+
 /* Spotlight efecto en el banner negro */
 .spotlight {
   position: absolute;
@@ -859,37 +910,34 @@ nav a:hover {
   font-size: 2rem;
   cursor: pointer;
   box-shadow: none;
-  position: absolute;
-  right: 100px;         
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 101;
+  /* Elimina position absolute y right */
   display: flex;
   align-items: center;
   transition: color 0.2s;
-}
-
-.cart-btn:hover {
-  color: #FFD500;
-  background: none;
+  margin: 0;
+  position: static;
 }
 
 .cart-btn i {
-  font-size: 2.2rem;
-  margin-right: 6px;
+  font-size: 1.4rem;      /* Igual que los otros iconos */
+  margin: 0;
 }
 
-.cart-btn #cart-count {
-  background: #FFD500;
-  color: #222;
-  border-radius: 50%;
-  padding: 2px 8px;
-  font-size: 1rem;
-  margin-left: 2px;
-  font-weight: bold;
+#cart-count {
   position: absolute;
-  top: -8px;
-  right: -12px;
+  top: 3px;
+  right: 6px;
+  background: #e63946;
+  color: #fff;
+  border-radius: 50%;
+  padding: 1px 6px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  line-height: 1;
+  min-width: 18px;
+  text-align: center;
+  z-index: 2;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
 }
 
 /* Menu Section */
@@ -998,8 +1046,7 @@ nav a:hover {
 .carrito {
   background: #FFD500;
   color: #000000;
-  padding: 60px;
-  text-align: center;
+  padding: 60px;;
 }
 
 .carrito h2 {
@@ -1380,5 +1427,81 @@ nav a:hover {
 .hero-slider,
 .hero-slide {
   background: #000 !important;
+}
+
+.header-icons {
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.icon-btn,
+.cart-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;      /* Igual que los otros iconos */
+  color: #222;
+  cursor: pointer;
+  padding: 0 0.3rem;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;            /* Tamaño uniforme */
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: none;
+  margin: 0;
+  position: relative;
+}
+
+.icon-btn:hover,
+.cart-btn:hover {
+  color: #0c3563;
+}
+
+/* Header: ocupa todo el ancho y es un poco más alto */
+header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  width: 100vw;
+  min-height: 64px;
+  height: 64px;
+  background: #FFD500;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 24px rgba(229, 255, 0, 0.25), 0 2px 12px rgba(0,0,0,0.10);
+}
+
+/* Ajusta los iconos para que sean un poco más grandes */
+.icon-btn,
+.cart-btn {
+  width: 42px;
+  height: 42px;
+  font-size: 1.3rem;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 0 8px;
+    min-height: 54px;
+    height: 54px;
+  }
+  .logo {
+    width: 80px;
+    max-width: 40vw;
+  }
+  .icon-btn,
+  .cart-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
 }
 
